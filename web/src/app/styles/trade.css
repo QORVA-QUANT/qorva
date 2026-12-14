@@ -1,0 +1,2290 @@
+/* Trade: the market list (/trade) and a token's page (/trade/[token]). White cards on the page,
+   emerald for the actions; colour beyond that comes from the object icons and the up/down marks. */
+
+/* ---------------------------------------------------------------- shared */
+
+.tk-av {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--brunswick);
+  font: 600 13px/1 var(--font-body);
+  overflow: hidden;
+}
+
+.tk-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tk-av > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-dir="up"] {
+  color: #078a66;
+}
+
+[data-dir="down"] {
+  color: var(--coral-ink);
+}
+
+/* ---------------------------------------------------------------- the market: banner + board */
+
+/* Trade uses the whole width of the screen, with a small side margin; the app bar widens with it. */
+.shell-head[data-wide] .shell-bar {
+  width: min(1880px, 100% - clamp(16px, 2.6vw, 48px) * 2);
+  max-width: none;
+}
+
+.tr,
+.ts {
+  width: min(1880px, 100% - clamp(16px, 2.6vw, 48px) * 2);
+  margin-inline: auto;
+  padding: clamp(20px, 3.5vh, 40px) 0 clamp(48px, 8vh, 96px);
+}
+
+.tr-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  /* the market's banner and a token's banner are the same height */
+  min-height: clamp(300px, 34vh, 320px);
+  margin-bottom: 14px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: radial-gradient(70% 120% at 100% 0%, #eafbf4 0%, rgba(234, 251, 244, 0) 60%), #fff;
+  overflow: hidden;
+}
+
+.tr-banner-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.tr-banner-copy {
+  display: grid;
+  gap: 14px;
+  width: min(720px, 100%);
+}
+
+.tr-banner .lede {
+  max-width: none;
+  text-wrap: pretty;
+}
+
+.tr-title {
+  font-size: clamp(40px, 3.4vw, 60px);
+  line-height: 1.04;
+}
+
+/* left of Trending: the Fuel Tank on top, the search for every column under it */
+.tr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tr-side .fg {
+  flex: 1;
+}
+
+.tr-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-3);
+}
+
+.tr-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.tr-src {
+  padding-inline: 6px;
+}
+
+/* the phone switch, hidden while the columns sit side by side */
+.tr-switch {
+  display: none;
+}
+
+/* Desktop: Fuel Tank + search beside a wide Trending (one row that slides), then the other three
+   columns under them, each scrolling inside itself. */
+.tr-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "side trend trend"
+    "new grad done";
+  gap: 14px;
+}
+
+.tr-side {
+  grid-area: side;
+}
+
+.mk-col[data-tab="trending"] {
+  grid-area: trend;
+}
+
+.mk-col[data-tab="new"] {
+  grid-area: new;
+}
+
+.mk-col[data-tab="graduating"] {
+  grid-area: grad;
+}
+
+.mk-col[data-tab="graduated"] {
+  grid-area: done;
+}
+
+.mk-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.mk-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 12px 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--st-bg), color-mix(in srgb, var(--st-bg) 35%, #fff));
+}
+
+.mk-head-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mk-head h2 {
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.mk-head p {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-hint {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st) 35%, transparent);
+  color: var(--st-ink);
+  font: 600 11.5px/1 var(--font-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  align-content: start;
+  gap: 8px;
+  height: max(420px, calc(100svh - 150px));
+  padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+/* A token card: a link laid over the whole card, the content under it, the copy button above it.
+   Wide cards put the chart in the gap between the name and the price; narrow ones (Trending) give it
+   a row of its own. The stats sit in small tiles, each with its own icon. */
+.mk-card {
+  position: relative;
+  container: card / inline-size;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 3px 0 var(--st, transparent);
+  color: var(--ink);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mk-card:has(.mk-hit:active) {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-card:has(.mk-hit:hover) {
+    border-color: color-mix(in srgb, var(--st, #06d6a0) 55%, transparent);
+    box-shadow:
+      inset 0 3px 0 var(--st, transparent),
+      0 10px 24px -16px rgba(6, 36, 30, 0.35);
+  }
+}
+
+.mk-card[data-rank] {
+  padding-top: 30px;
+}
+
+.mk-rank {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  padding: 6px 9px 5px;
+  border-radius: 0 0 10px 10px;
+  background: var(--st);
+  color: #fff;
+  font: 600 12px/1 var(--font-code);
+  pointer-events: none;
+}
+
+.mk-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.mk-hit:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+.mk-body {
+  display: grid;
+  grid-template-columns: auto fit-content(42%) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "av id spark px"
+    "chips chips chips chips"
+    "hero hero hero hero"
+    "stats stats stats stats";
+  align-items: center;
+  gap: 12px;
+}
+
+.mk-body > .tk-av {
+  grid-area: av;
+  font-size: 15px;
+}
+
+.mk-id {
+  display: grid;
+  grid-area: id;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mk-id b {
+  overflow: hidden;
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-id small {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-body > .tsp {
+  grid-area: spark;
+  width: 100%;
+  height: 42px;
+}
+
+.mk-px {
+  display: grid;
+  grid-area: px;
+  gap: 2px;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-px b {
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.mk-px small {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* chips: contract address (copies), age, last trade, pool fee, sealed liquidity */
+.mk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: chips;
+  gap: 7px;
+}
+
+.mk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-ca {
+  position: relative;
+  z-index: 2;
+  padding: 0 8px 0 12px;
+  color: var(--ink);
+  font: 500 13.5px/1 var(--font-code);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.mk-ca:active {
+  transform: scale(0.96);
+}
+
+.mk-ca[data-copied] {
+  border-color: rgba(6, 214, 160, 0.5);
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-ca:hover {
+    border-color: rgba(6, 214, 160, 0.55);
+    background: #fff;
+  }
+}
+
+.mk-chip-ok {
+  border-color: rgba(6, 214, 160, 0.4);
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+}
+
+/* MC, volume, holders, swaps: a tile each, the icon beside a small label over the number */
+.mk-stats {
+  display: grid;
+  grid-area: stats;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.mk-stats > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "ic lb"
+    "ic val";
+  column-gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 10px 10px 9px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.mk-stats .mini {
+  grid-area: ic;
+  width: 32px;
+  height: 32px;
+}
+
+.mk-stats small {
+  grid-area: lb;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.mk-stats b {
+  grid-area: val;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* mid-size cards: the tiles stand the icon over the label and the number */
+@container card (max-width: 499px) {
+  .mk-chips {
+    gap: 6px;
+  }
+
+  .mk-chip {
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px 0 7px;
+    font-size: 12.5px;
+  }
+
+  .mk-ca {
+    padding: 0 7px 0 10px;
+    font-size: 12.5px;
+  }
+
+  .mk-stats > span {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ic"
+      "lb"
+      "val";
+    row-gap: 2px;
+    padding: 9px 10px;
+  }
+
+  .mk-stats .mini {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 3px;
+  }
+
+  .mk-stats b {
+    font-size: 15.5px;
+  }
+}
+
+/* narrow cards: the chart gets its own row, and the extras (last trade, fee, swaps) step aside */
+@container card (max-width: 360px) {
+  .mk-body {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "av id px"
+      "chips chips chips"
+      "spark spark spark"
+      "hero hero hero"
+      "stats stats stats";
+    gap: 10px;
+  }
+
+  .mk-id b,
+  .mk-px b {
+    font-size: 16px;
+  }
+
+  .mk-chips [data-extra],
+  .mk-stats [data-extra],
+  .mk-chip-label {
+    display: none;
+  }
+
+  .mk-chip-ok {
+    padding: 0 7px;
+  }
+
+  .mk-stats {
+    gap: 6px;
+  }
+
+  .mk-stats b {
+    font-size: 14.5px;
+  }
+}
+
+.mk-skel {
+  min-height: 250px;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--surface-2), #fff, var(--surface-2)) 0 0 / 200% 100%;
+  animation: tr-shimmer 1.4s linear infinite;
+}
+
+@keyframes tr-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.mk-empty {
+  padding: 20px 8px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* Trending: one row of cards, four on a wide screen, slid with the arrows, a swipe or a drag */
+.mk-col[data-tab="trending"] {
+  container: rail / inline-size;
+}
+
+.mk-rail {
+  display: grid;
+  grid-auto-columns: calc((100% - 3 * 8px) / 4);
+  grid-auto-flow: column;
+  gap: 8px;
+  padding: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mk-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mk-rail > * {
+  scroll-snap-align: start;
+}
+
+.mk-rail img {
+  pointer-events: none;
+}
+
+.mk-rail[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@container rail (max-width: 1040px) {
+  .mk-rail {
+    grid-auto-columns: calc((100% - 2 * 8px) / 3);
+  }
+}
+
+@container rail (max-width: 760px) {
+  .mk-rail {
+    grid-auto-columns: calc((100% - 8px) / 2);
+  }
+}
+
+@container rail (max-width: 500px) {
+  .mk-rail {
+    grid-auto-columns: calc(100% - 36px);
+  }
+}
+
+.mk-head-end {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mk-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.mk-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.mk-arrow[data-dir="prev"] svg {
+  transform: scaleX(-1);
+}
+
+.mk-arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.mk-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-arrow:not(:disabled):hover {
+    border-color: rgba(6, 214, 160, 0.55);
+    background: #f4fcf8;
+  }
+}
+
+.mk-more {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 4px 0 6px;
+}
+
+/* tablets: Fuel Tank + search beside Trending, then two columns and a wide one */
+@media (max-width: 1199px) {
+  .ts-banner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "id"
+      "chips"
+      "stats";
+  }
+
+  .ts-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tr-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "side trend"
+      "new grad"
+      "done done";
+  }
+
+  .mk-list {
+    height: 620px;
+  }
+}
+
+/* phones: one column at a time, picked with the switch */
+@media (max-width: 699px) {
+  .ts-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ts-stats dd {
+    font-size: 17px;
+  }
+
+  .tr-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .tr-board > .tr-side,
+  .tr-board > .mk-col[data-tab] {
+    grid-area: auto;
+  }
+
+  .mk-col:not([data-shown]) {
+    display: none;
+  }
+
+  .mk-list {
+    height: auto;
+    overflow: visible;
+  }
+
+  .tr-switch {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tr-switch button {
+    flex: 1 0 auto;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tr-switch button[aria-selected="true"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(6, 36, 30, 0.1);
+  }
+
+  /* the print sits under the copy on phones */
+  .tr-banner {
+    align-items: flex-start;
+    padding-bottom: 132px;
+  }
+}
+
+/* ---------------------------------------------------------------- a token's page */
+
+.ts-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.ts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  align-items: start;
+  gap: 20px;
+}
+
+.ts-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* the token's banner: the market's banner and print, holding who it is, the Fuel Tank and its numbers */
+.ts-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "id"
+    "chips"
+    "stats";
+  align-content: space-between;
+  align-items: start;
+  gap: 12px 24px;
+}
+
+.ts-id {
+  display: flex;
+  grid-area: id;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ts-id > div {
+  min-width: 0;
+}
+
+.ts-id .tk-av {
+  font-size: 20px;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.ts-title {
+  overflow: hidden;
+  font-size: clamp(44px, 4vw, 64px);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-name {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.ts-chips {
+  grid-area: chips;
+}
+
+.mk-chip-link {
+  position: relative;
+  z-index: 2;
+  padding: 0 12px;
+  color: var(--ink-2);
+  transition: border-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-chip-link:hover {
+    border-color: rgba(6, 214, 160, 0.55);
+    color: var(--ink);
+  }
+}
+
+.ts-stats {
+  display: grid;
+  grid-area: stats;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.ts-stats > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "ic dt"
+    "ic dd";
+  column-gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 14px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.ts-stats svg {
+  grid-area: ic;
+}
+
+.ts-stats dt {
+  grid-area: dt;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.ts-stats dd {
+  display: flex;
+  grid-area: dd;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ts-stats dd small {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ts-trades,
+.pc {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.ts-trades h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ts-trades ul {
+  display: grid;
+}
+
+.ts-trades li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-trades li:first-child {
+  border-top: 0;
+}
+
+.ts-side {
+  font-weight: 600;
+}
+
+.ts-trades li[data-side="buy"] .ts-side {
+  color: #078a66;
+}
+
+.ts-trades li[data-side="sell"] .ts-side {
+  color: var(--coral-ink);
+}
+
+.ts-trades a {
+  color: var(--ink-3);
+}
+
+.ts-muted {
+  color: var(--ink-3);
+}
+
+.ts-src a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ts-side-col {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ts-side-col > * {
+  min-width: 0;
+}
+
+.ts-missing {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+/* the chart */
+
+.pc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pc-head {
+  display: grid;
+  gap: 8px;
+}
+
+.pc-ohlc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--ink-3);
+  font: 500 12px/1.3 var(--font-code);
+}
+
+.pc-ohlc b {
+  font-weight: 600;
+}
+
+.pc-ohlc b:not([data-dir]) {
+  color: var(--ink);
+}
+
+.pc-value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 400 30px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-value small {
+  font: 600 14px/1 var(--font-body);
+}
+
+.pc-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.pc-tabs button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 13px/1 var(--font-code);
+  cursor: pointer;
+}
+
+.pc-tabs button[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(6, 36, 30, 0.1);
+}
+
+.pc-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 44vh, 460px);
+  margin-top: 14px;
+  touch-action: pan-y;
+}
+
+.pc-empty,
+.pc-time {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------- the trade panel */
+
+.tp {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.tp {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tp > *,
+.tp-field > *,
+.tp-out > * {
+  min-width: 0;
+}
+
+.tp-skel {
+  min-height: 420px;
+}
+
+.tp-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tp-sides button {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-sides button[aria-selected="true"][data-side="buy"] {
+  background: var(--deep);
+  color: #fff;
+}
+
+.tp-sides button[aria-selected="true"][data-side="sell"] {
+  background: #fff;
+  color: var(--coral-ink);
+  box-shadow: 0 1px 2px rgba(6, 36, 30, 0.1);
+}
+
+.tp-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tp-source button {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.tp-source button[aria-checked="true"] {
+  border-color: var(--emerald);
+  background: #f1fdf8;
+}
+
+.tp-source button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tp-source b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tp-source small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.tp-src-dot {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 7px #fff;
+  outline: 1px solid var(--line);
+}
+
+.tp-field {
+  display: grid;
+  gap: 6px;
+}
+
+.tp-field-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.tp-max {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--emerald-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.tp-input:focus-within {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.18);
+}
+
+.tp-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 22px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-input b {
+  font-weight: 600;
+}
+
+.tp-hint {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.tp-out {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tp-out span {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tp-out b {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tp-out small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.tp-slips {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.tp-slips button {
+  height: 24px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 12px/1 var(--font-code);
+  cursor: pointer;
+}
+
+.tp-slips button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(6, 36, 30, 0.12);
+}
+
+.tp-go {
+  width: 100%;
+  height: 54px;
+}
+
+.tp-go:disabled {
+  opacity: 0.55;
+}
+
+.tp-steps {
+  display: grid;
+  gap: 6px;
+}
+
+.tp-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13.5px;
+}
+
+.tp-steps li[data-state="done"] {
+  background: #dcfaef;
+}
+
+.tp-steps li[data-state="sign"],
+.tp-steps li[data-state="chain"] {
+  box-shadow: inset 0 0 0 1px var(--emerald);
+}
+
+.tp-steps em,
+.tp-steps a {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-style: normal;
+}
+
+.tp-note {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.tp-note a {
+  text-decoration: underline;
+}
+
+.tp-warn {
+  color: var(--coral-ink);
+}
+
+.tp-off {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* the check */
+
+.ck {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.ck-title {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ck ul {
+  display: grid;
+  gap: 6px;
+}
+
+.ck li {
+  display: grid;
+  grid-template-columns: 8px 92px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.ck li i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-2);
+  translate: 0 -1px;
+}
+
+.ck li[data-tone="ok"] i {
+  background: var(--emerald);
+}
+
+.ck li[data-tone="note"] i {
+  background: #f0a10f;
+}
+
+.ck li[data-tone="warn"] i {
+  background: var(--coral);
+}
+
+.ck li span {
+  color: var(--ink-3);
+}
+
+.ck li b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ck-foot {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+/* wallet tools */
+
+.wt {
+  display: grid;
+  gap: 14px;
+}
+
+.wt-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.wt-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wt-head b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.wt-head small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.wt-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wt-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 16px;
+}
+
+.wt-all {
+  justify-self: start;
+}
+
+.wt-muted {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.wt-list {
+  display: grid;
+  gap: 8px;
+}
+
+.wt-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wt-list b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wt-list small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.wt-link {
+  color: var(--emerald-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* One column: who it is, the chart, the latest trades, then buying and selling at the bottom. The
+   trades show five rows and scroll inside their card for the rest. */
+@media (max-width: 999px) {
+  .ts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ts-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ts-stats div:nth-child(n + 4) {
+    display: none;
+  }
+
+  .ts-trades ul {
+    max-height: calc(5 * 41px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+}
+
+/* phones: the numbers in two columns (price across both), all five shown, nothing cut */
+@media (max-width: 599px) {
+  .ts-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ts-stats div:nth-child(n + 4) {
+    display: grid;
+  }
+
+  .ts-stats > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ts-stats > div {
+    column-gap: 10px;
+    padding: 10px 12px 10px 10px;
+  }
+
+  .ts-stats svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ts-stats dd {
+    font-size: 17px;
+  }
+
+  .ts-title {
+    font-size: 40px;
+  }
+
+  .ts-id {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-skel {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- the triangle sparkline */
+
+.tsp {
+  display: block;
+  width: 96px;
+  height: 30px;
+}
+
+.tsp svg {
+  display: block;
+}
+
+/* too few candles for a chart: a faint flat row with a word on it */
+.tsp[data-empty] {
+  position: relative;
+}
+
+.tsp-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.tsp-note span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-3);
+  font: 500 11px/1.4 var(--font-code);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- the Fuel Tank */
+
+/* A card beside Trending: the tank, large, inside a fuel gauge drawn in triangles (E to F, amber,
+   coral when low) on the left; what it is for and what to do on the right. The gauge has a fixed
+   largest size, so the card never grows past the row it shares with Trending. */
+.fg {
+  container: fuel / inline-size;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 90% at 0% 100%, rgba(255, 214, 120, 0.3) 0%, rgba(255, 214, 120, 0) 70%),
+    radial-gradient(60% 80% at 100% 0%, #eafbf4 0%, rgba(234, 251, 244, 0) 70%), #fff;
+  overflow: hidden;
+}
+
+.fg-in {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.fg-meter {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 220px;
+  min-width: 0;
+}
+
+.fg-dial {
+  position: relative;
+  width: 100%;
+}
+
+.fg-meter svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fg-tooth {
+  fill: #dde9e4;
+  transition: fill 400ms var(--ease-out);
+}
+
+/* no tank to read yet: a faint emerald sweep runs E to F while the gauge waits */
+.fg[data-state="off"] .fg-tooth {
+  animation: fg-sweep 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes fg-sweep {
+  0%,
+  45%,
+  100% {
+    fill: #dde9e4;
+  }
+
+  18% {
+    fill: #8fe3c4;
+  }
+}
+
+.fg-tooth[data-on] {
+  fill: #f6b21c;
+}
+
+.fg-tooth[data-on][data-low] {
+  fill: #f2643f;
+}
+
+.fg[data-state="frozen"] .fg-tooth[data-on] {
+  fill: #9fcbe8;
+}
+
+.fg-end {
+  fill: var(--ink-3);
+  font: 600 11px/1 var(--font-code);
+}
+
+/* the tank: large, inside the arc, floating a little */
+.fg-obj {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  width: 50%;
+  translate: -50% 0;
+}
+
+.fg-obj .obj {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: fg-float 4.6s ease-in-out infinite;
+}
+
+@keyframes fg-float {
+  50% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+}
+
+.fg-read {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font: 500 11.5px/1.3 var(--font-code);
+  text-align: center;
+}
+
+.fg-read b {
+  color: var(--ink);
+  font: 400 22px/1 var(--font-display);
+}
+
+.fg-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fg-title {
+  font: 400 32px/1 var(--font-display);
+}
+
+.fg-pitch {
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fg-about {
+  max-width: 40ch;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.fg-facts {
+  display: grid;
+  width: 100%;
+  margin: 0;
+}
+
+.fg-facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px dashed rgba(12, 65, 55, 0.14);
+}
+
+.fg-facts dt {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.fg-facts dd {
+  margin: 0;
+  font: 600 14px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.fg-copy .btn {
+  margin-top: 2px;
+}
+
+.fg-status {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-obj .obj,
+  .fg[data-state="off"] .fg-tooth {
+    animation: none;
+  }
+
+  .fg-tooth {
+    transition: none;
+  }
+}
+
+/* a narrower card: a smaller gauge and type, still side by side */
+@container fuel (max-width: 440px) {
+  .fg-in {
+    grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .fg-title {
+    font-size: 27px;
+  }
+
+  .fg-pitch {
+    font-size: 15px;
+  }
+
+  .fg-about {
+    font-size: 12.5px;
+  }
+}
+
+@container fuel (max-width: 360px) {
+  .fg-in {
+    grid-template-columns: minmax(0, 124px) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .fg-about {
+    font-size: 12px;
+  }
+}
+
+/* phones: the gauge over the words */
+@container fuel (max-width: 300px) {
+  .fg-in {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .fg-meter {
+    max-width: 170px;
+  }
+}
+
+/* ---------------------------------------------------------------- the money path */
+
+.mp {
+  display: grid;
+  gap: 8px;
+  padding: 12px 10px 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f4fcf8, #fff);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mp-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr)
+    14px minmax(0, 1fr);
+  align-items: start;
+}
+
+.mp-node {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+  transition: opacity 240ms ease;
+}
+
+.mp-node[data-dim] {
+  opacity: 0.38;
+}
+
+.mp-ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.mp-wallet i {
+  display: block;
+  width: 30px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #2b8470, #072a23);
+  box-shadow: inset -9px 0 0 -6px #5ff0c6;
+}
+
+.mp-node b {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-node small {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a leg between two nodes: a dashed line, a moving dot while it is being signed, solid when done */
+.mp-link {
+  position: relative;
+  height: 2px;
+  margin-top: 19px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 3px, transparent 3px 6px);
+}
+
+.mp-link[data-dim] {
+  opacity: 0.38;
+}
+
+.mp-lock {
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 2px, transparent 2px 6px);
+}
+
+.mp-link[data-state="live"]::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.25);
+  animation: mp-run 900ms var(--ease-in-out) infinite;
+}
+
+.mp-link[data-state="done"] {
+  background: var(--emerald);
+}
+
+@keyframes mp-run {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+.mp-back {
+  display: flex;
+  gap: 6px;
+  color: var(--emerald-ink);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.mp-warn {
+  color: var(--coral-ink);
+}
+
+/* ---------------------------------------------------------------- the receipt */
+
+.rc {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #e9fbf4;
+  box-shadow: inset 0 0 0 1px rgba(6, 214, 160, 0.35);
+  animation: rc-in 420ms var(--ease-out) both;
+}
+
+@keyframes rc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.rc b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rc ul {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.rc li[data-ok]::before {
+  content: "✓ ";
+  color: var(--emerald-ink);
+  font-weight: 700;
+}
+
+.rc a {
+  color: var(--emerald-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-link[data-state="live"]::after,
+  .rc {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- stages: one colour and mark each */
+
+/* Trending amber, New sky, About to graduate violet, Graduated emerald: the object icons' tones */
+[data-stage="trending"] {
+  --st: #e8920b;
+  --st-bg: #fdf3dc;
+  --st-ink: #7c5200;
+}
+
+[data-stage="new"] {
+  --st: #2f8fd8;
+  --st-bg: #eaf5fd;
+  --st-ink: #1a5f92;
+}
+
+[data-stage="graduating"] {
+  --st: #7457f0;
+  --st-bg: #f1edff;
+  --st-ink: #4a33b0;
+}
+
+[data-stage="graduated"] {
+  --st: #06b98a;
+  --st-bg: #e9fbf4;
+  --st-ink: #067a5e;
+}
+
+.st-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 30%;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--st) 86%, #fff), color-mix(in srgb, var(--st) 72%, #000));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px -8px var(--st);
+  color: #fff;
+}
+
+.st-ico svg {
+  width: 56%;
+  height: 56%;
+}
+
+/* the stage chip on Trending cards */
+.mk-stage {
+  padding: 0 11px 0 6px;
+  border-color: transparent;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-weight: 600;
+}
+
+.mk-stage .st-ico {
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+/* the column's own figure: large, in the stage's colour, with one line beside it */
+.mk-hero {
+  display: grid;
+  grid-area: hero;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--st-bg);
+  color: var(--st-ink);
+}
+
+.mk-hero > span {
+  display: grid;
+  min-width: 0;
+}
+
+.mk-hero small {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+
+.mk-hero b {
+  overflow: hidden;
+  font: 400 30px/1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-hero em {
+  max-width: 22ch;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.mk-hero[data-kind="progress"] {
+  align-items: baseline;
+}
+
+.mk-hero[data-kind="progress"] b {
+  font-size: 34px;
+}
+
+.mk-hero i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.mk-hero i::after {
+  content: "";
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--st) 55%, #fff), var(--st));
+}
+
+@container card (max-width: 360px) {
+  .mk-hero b {
+    font-size: 26px;
+  }
+
+  .mk-hero em {
+    max-width: 14ch;
+  }
+}
+
+/* ---------------------------------------------------------------- how a token moves (a first-visit guide) */
+
+.tr-flow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 12px 14px 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.tr-flow-title {
+  max-width: 9em;
+  font: 400 20px/1.1 var(--font-display);
+}
+
+.tr-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* four equal steps on one line, each filling its column */
+.tr-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 14px 6px 6px;
+  border-radius: 16px;
+  background: var(--st-bg);
+}
+
+/* a dashed arrow from each stage to the next */
+.tr-step:not([data-stage="graduated"]):not([data-stage="trending"])::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 16px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 5px, transparent 5px 9px);
+}
+
+/* Trending is not a stage after Graduated: a dotted divider sets it apart */
+.tr-step[data-stage="trending"]::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -13px;
+  border-left: 2px dotted var(--line-2);
+}
+
+.tr-step span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.tr-step strong {
+  color: var(--st-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.tr-step small {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.tr-flow-x {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out);
+}
+
+.tr-flow-x:active {
+  transform: scale(0.94);
+}
+
+/* the phone switch marks each column with its colour */
+.tr-switch-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--st);
+  vertical-align: 1px;
+}
+
+@media (max-width: 1099px) {
+  .tr-flow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tr-flow-title {
+    max-width: none;
+  }
+
+  .tr-flow-steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* two steps a row: no arrow runs off the end of a row, no divider at its start */
+@media (max-width: 899px) {
+  .tr-flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+  }
+
+  .tr-step:nth-child(2)::after,
+  .tr-step[data-stage="trending"]::before {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .tr-flow-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .tr-step::after {
+    display: none;
+  }
+
+  .mk-head p {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,545 @@
+/* Act 2, the product: an emerald panel that grows into place, with the vault inside the QORVA frame. */
+
+.vault {
+  --k: 1;
+  padding: clamp(48px, 7vh, 72px) 0 clamp(56px, 8vh, 84px);
+  background:
+    radial-gradient(90% 70% at 12% 0%, rgba(74, 236, 192, 0.5) 0%, rgba(74, 236, 192, 0) 60%),
+    radial-gradient(45% 55% at 100% 100%, rgba(116, 87, 240, 0.38) 0%, rgba(116, 87, 240, 0) 70%),
+    radial-gradient(80% 80% at 100% 100%, #075a49 0%, rgba(7, 90, 73, 0) 65%),
+    linear-gradient(165deg, #0d9676 0%, #0a7a62 48%, #08604e 100%);
+  transform-origin: 50% 0;
+  scale: calc(0.93 + var(--k) * 0.07);
+}
+
+/* the hero's triangles, printed faintly into two corners of the panel */
+.vault::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='22.52'%3E%3Cpath d='M6.5 3.4 11.6 12.3H1.4zM19.5 12.3 24.6 3.4H14.4zM19.5 14.7 24.6 23.6H14.4zM6.5 23.6 11.6 14.7H1.4z' fill='white'/%3E%3C/svg%3E")
+    0 0 / 26px 22.52px;
+  opacity: 0.16;
+  -webkit-mask-image:
+    radial-gradient(60% 55% at 0% 0%, #000 0%, transparent 70%),
+    radial-gradient(55% 60% at 100% 100%, #000 0%, transparent 70%);
+  mask-image:
+    radial-gradient(60% 55% at 0% 0%, #000 0%, transparent 70%),
+    radial-gradient(55% 60% at 100% 100%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.vault .display {
+  color: #fff;
+}
+
+.vault .lede {
+  max-width: 52ch;
+  color: rgba(240, 253, 248, 0.86);
+}
+
+.v-stage {
+  position: relative;
+  width: min(1020px, 100%);
+  margin: clamp(32px, 4.5vh, 48px) auto 0;
+}
+
+/* On wide screens the whole frame, cards included, is drawn at 80 percent. */
+@media (min-width: 900px) {
+  .v-stage {
+    zoom: 0.8;
+  }
+}
+
+/* ------------------------------------------------ the QORVA frame */
+
+.qframe {
+  position: relative;
+  padding: 0 8px 8px;
+  border-radius: 30px;
+  background: linear-gradient(165deg, #12503f 0%, #072a23 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 2px rgba(3, 30, 24, 0.2),
+    0 40px 80px -30px rgba(3, 30, 24, 0.7);
+}
+
+.qframe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 52px;
+  padding: 0 10px 0 8px;
+  color: #eafcf5;
+}
+
+.qframe-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+
+.qframe-brand b {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.qframe-logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--deep);
+  color: #e9fbf5;
+}
+
+.qframe-title {
+  padding-left: 9px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(234, 252, 245, 0.7);
+}
+
+.qframe-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.qframe-addr,
+.qframe-chain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  font: 500 12px/1 var(--font-code);
+  white-space: nowrap;
+}
+
+.qframe-chain {
+  padding-left: 5px;
+  font: 500 13px/1 var(--font-body);
+}
+
+.qframe-body {
+  border-radius: 23px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.qframe[data-tone="dark"] .qframe-body {
+  background: radial-gradient(120% 100% at 20% 0%, #0f4a3d 0%, #082f27 60%, #062720 100%);
+}
+
+/* The teeth of the key, hanging under the right corner. */
+.qframe-bit {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 46px;
+  width: 58px;
+  height: auto;
+  fill: #072a23;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------ the vault inside the frame */
+
+.vapp {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 10px;
+  padding: 10px;
+  color: var(--ink);
+}
+
+.v-master {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(110% 80% at 0% 0%, #1a7a63 0%, rgba(26, 122, 99, 0) 62%),
+    linear-gradient(170deg, #0c4137 0%, #072a23 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.v-master::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.v-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(233, 251, 245, 0.75);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.v-num {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  margin-top: 14px;
+  font: 400 clamp(38px, 4.5vw, 58px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.v-hype {
+  width: 0.7em;
+  height: 0.7em;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.v-sub {
+  margin-top: 8px;
+  color: #9af3d7;
+  font: 500 12px/1 var(--font-code);
+  letter-spacing: 0.1em;
+}
+
+.v-board {
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.v-tri {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v-tri path {
+  fill: rgba(154, 243, 215, 0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 420ms var(--ease-out) var(--d, 0ms),
+    scale 520ms var(--ease-out) var(--d, 0ms);
+}
+
+.v-tri path[data-s="used"] {
+  fill: rgba(255, 255, 255, 0.07);
+}
+
+.v-tri path[data-s="next"] {
+  fill: var(--emerald);
+  filter: drop-shadow(0 0 4px rgba(6, 214, 160, 0.95));
+  animation: tri-next 1.8s ease-in-out infinite;
+}
+
+@keyframes tri-next {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* the board lights up in a wave when the panel comes in */
+.js .v-stage:not(.is-in) .v-tri path {
+  opacity: 0;
+  scale: 0.3;
+}
+
+.v-board p {
+  margin-top: 16px;
+  color: rgba(233, 251, 245, 0.8);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.v-board b {
+  color: #fff;
+  font: 400 30px/1 var(--font-display);
+}
+
+.v-board small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(233, 251, 245, 0.62);
+  font-size: 13px;
+}
+
+.v-lanes {
+  display: grid;
+  gap: 10px;
+}
+
+.v-lane {
+  display: grid;
+  gap: 14px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.v-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16.5px;
+  white-space: nowrap;
+}
+
+.v-head b {
+  font-weight: 600;
+}
+
+.v-chip {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: 500 11px/1 var(--font-code);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.v-big {
+  font: 400 clamp(30px, 3.2vw, 40px) / 1 var(--font-display);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.v-big small {
+  color: var(--ink-3);
+  font: 500 14px/1 var(--font-body);
+  letter-spacing: 0;
+}
+
+.v-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.v-bar i {
+  display: block;
+  width: 41.6%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #06c492, #3be8b9);
+  transform-origin: 0 50%;
+  transition: transform 1100ms var(--ease-out) 350ms;
+}
+
+.js .v-stage:not(.is-in) .v-bar i {
+  transform: scaleX(0);
+}
+
+.v-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v-keys span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 11px;
+  background: var(--mint);
+  color: var(--brunswick);
+  font: 500 12.5px/1 var(--font-code);
+}
+
+.v-keys span[data-s="used"] {
+  background: var(--brunswick);
+  color: rgba(233, 251, 245, 0.5);
+}
+
+.v-keys span[data-s="next"] {
+  background: var(--emerald);
+  color: var(--deep);
+}
+
+.v-keys span[data-s="next"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--emerald);
+  animation: key-ping 2.2s var(--ease-out) infinite;
+}
+
+@keyframes key-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.28, 1.5);
+  }
+}
+
+/* Where each lane leads. */
+.v-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.v-track {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  background: linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 2px no-repeat;
+}
+
+.v-track b {
+  position: absolute;
+  inset: 0;
+  animation: flow 2.7s linear infinite;
+}
+
+.v-track b:nth-child(2) {
+  animation-delay: -0.9s;
+}
+
+.v-track b:nth-child(3) {
+  animation-delay: -1.8s;
+}
+
+.v-track b::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #06c492;
+}
+
+.v-track-key b {
+  animation: flow-key 3.8s var(--ease-in-out) infinite;
+}
+
+.v-track-key b::after {
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 4.5px;
+  background: var(--deep);
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(100% - 8px));
+    opacity: 0;
+  }
+}
+
+@keyframes flow-key {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  14% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(calc(100% - 14px));
+    opacity: 1;
+  }
+  78%,
+  to {
+    transform: translateX(calc(100% - 14px));
+    opacity: 0;
+  }
+}
+
+.v-dest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 13px 0 10px;
+  border-radius: 999px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .vapp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qframe-addr,
+  .qframe-title {
+    display: none;
+  }
+
+  .v-board {
+    padding-top: 22px;
+  }
+
+  .v-chip {
+    display: none;
+  }
+
+  .qframe-bit {
+    right: 34px;
+    width: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault {
+    scale: 1;
+  }
+
+  .v-track b,
+  .v-keys span[data-s="next"]::after,
+  .v-tri path[data-s="next"] {
+    animation: none;
+  }
+
+  .v-tri path {
+    transition: none;
+  }
+
+  .v-bar i {
+    transition: none;
+  }
+}

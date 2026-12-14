@@ -1,0 +1,53 @@
+/* An app area that is not open yet: its name, one sentence, the way back. */
+
+.soon-page {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  padding: 48px var(--gutter) 72px;
+}
+
+.soon-box {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 22px);
+  text-align: center;
+}
+
+.soon-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--brunswick), var(--deep));
+  color: var(--emerald);
+  box-shadow: var(--shadow-card);
+}
+
+.soon-title {
+  font-size: clamp(52px, 7vw, 88px);
+}
+
+.soon-box .lede {
+  max-width: 30ch;
+}
+
+.soon-box .btn {
+  margin-top: 8px;
+}
+
+/* the 404 page reuses this box under the site's own header */
+.nf {
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + 48px);
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}

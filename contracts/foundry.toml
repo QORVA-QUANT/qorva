@@ -1,0 +1,48 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+bytecode_hash = "none"
+# Owner's machine has 4 threads; leave 2 for Windows (see ../../../ATURAN-SELF-AUDIT.md).
+threads = 2
+fs_permissions = [
+  { access = "read", path = "./test/fixtures" },
+  { access = "read-write", path = "./deployments" },
+]
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+
+[fuzz]
+runs = 1000
+
+[invariant]
+runs = 256
+depth = 100
+fail_on_revert = true
+
+[rpc_endpoints]
+elysium = "https://rpc.elysium.kinetiq.xyz"
+
+# Heavy run, once before mainnet only (ATURAN-SELF-AUDIT.md section 3.6):
+#   FOUNDRY_PROFILE=deep forge test --no-match-path "test/fork/*"
+# 2,500 runs x depth 100 = 250,000 invariant calls per invariant contract (blueprint 13.1).
+[profile.deep]
+out = "out-deep"
+cache_path = "cache-deep"
+
+[profile.deep.fuzz]
+runs = 20000
+
+[profile.deep.invariant]
+runs = 2500
+depth = 100
+fail_on_revert = true

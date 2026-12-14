@@ -1,0 +1,888 @@
+/* The vault page (/vault): across the whole screen like the other app pages. Without a vault: a banner
+   with the way in, four steps, the two lanes and the scanner. With one: the balance, the Fuel Tank, the
+   keys, the master actions, a security check and the activity, as cards. */
+
+.vp {
+  width: min(1880px, 100% - clamp(16px, 2.6vw, 48px) * 2);
+  margin-inline: auto;
+  padding: clamp(20px, 3.5vh, 40px) 0 clamp(32px, 6vh, 72px);
+}
+
+/* ---------------------------------------------------------------- banner */
+
+/* the same banner as Trade, Swap, Bridge and Launch (trade.css .tr-banner, with its triangle print), the
+   way in on the right */
+.vp-banner {
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.vp-banner .vp-status {
+  justify-self: start;
+}
+
+.vp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font: 600 12px/1 var(--font-code);
+}
+
+.vp-status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0a10f;
+}
+
+.vp-status[data-state="ok"] {
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+}
+
+.vp-status[data-state="ok"] span {
+  background: var(--emerald);
+}
+
+.vp-status[data-state="bad"] {
+  background: var(--coral-bg);
+  color: var(--coral-ink);
+}
+
+.vp-status[data-state="bad"] span {
+  background: #ec5a3c;
+}
+
+.vp-hero-cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  width: min(360px, 100%);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.vp-hero-cta > .obj {
+  grid-row: span 2;
+}
+
+.vp-hero-cta .btn {
+  justify-self: start;
+}
+
+.vp-hero-cta small {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.vp-hero-cta small a {
+  color: var(--emerald-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vp-note {
+  color: var(--coral-ink);
+  font-size: 13.5px;
+}
+
+.vp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vp-example {
+  margin-top: 10px;
+  color: var(--coral-ink);
+  font: 500 12px/1.4 var(--font-code);
+}
+
+/* ---------------------------------------------------------------- the four steps */
+
+.vp-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-steps li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.vp-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--emerald-ink);
+  font: 600 13px/1 var(--font-code);
+}
+
+.vp-steps b {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.vp-steps p {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.vp-tag {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: 600 11.5px/1 var(--font-code);
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.vp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.vp-card {
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: #fff;
+}
+
+.vp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vp-card-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.vp-card-head small {
+  overflow: hidden;
+  color: var(--ink-3);
+  font: 600 11px/1 var(--font-code);
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vp-muted {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.vp-free {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+  font: 600 11px/1 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* the two lanes */
+.vp-lane-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.vp-lane {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+
+.vp-lane b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.vp-lane p {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.vp-lane ul {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-lane li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.vp-lane li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  border-right: 5px solid transparent;
+  border-bottom: 8px solid var(--emerald-ink);
+  border-left: 5px solid transparent;
+}
+
+/* ---------------------------------------------------------------- with a vault */
+
+.vp-dash {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "master fuel keys"
+    "actions actions security"
+    "activity activity scan";
+  align-items: start;
+  gap: 14px;
+}
+
+.vp-master {
+  grid-area: master;
+}
+
+.vp-fuel {
+  grid-area: fuel;
+}
+
+.vp-keys {
+  grid-area: keys;
+}
+
+.vp-actions-card {
+  grid-area: actions;
+}
+
+.vp-security {
+  grid-area: security;
+}
+
+.vp-activity {
+  grid-area: activity;
+}
+
+.vp-dash > .vp-scan {
+  grid-area: scan;
+}
+
+/* the master vault: the dark card */
+.vp-master {
+  border-color: transparent;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(6, 214, 160, 0.22), transparent 60%),
+    linear-gradient(160deg, #0f4d40 0%, #0a382f 55%, #062720 100%);
+  color: #e9fbf5;
+}
+
+.vp-master .vp-card-head h2 {
+  color: #fff;
+}
+
+.vp-master .vp-card-head small {
+  color: rgba(233, 251, 245, 0.6);
+}
+
+.vp-bal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.vp-bal b {
+  color: #fff;
+  font: 400 clamp(46px, 4.4vw, 72px) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-bal span {
+  color: rgba(233, 251, 245, 0.75);
+  font-size: 18px;
+}
+
+.vp-bal-usd {
+  min-height: 1.45em;
+  margin-top: 6px;
+  color: rgba(233, 251, 245, 0.7);
+}
+
+.vp-holds {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-holds li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.vp-hold-av {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 600 11px/1 var(--font-body);
+}
+
+.vp-holds b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.vp-holds small {
+  color: rgba(233, 251, 245, 0.65);
+}
+
+.vp-holds em {
+  color: #fff;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.vp-addr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.vp-master .mk-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(233, 251, 245, 0.9);
+}
+
+/* the Fuel Tank: a dial of 20 triangles, lit for what is left today */
+.vp-fuel-in {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.vp-dial-wrap {
+  position: relative;
+  display: block;
+}
+
+.vp-dial {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the tank sits in the arc, on its baseline */
+.vp-dial-wrap > .obj {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.vp-dial polygon {
+  fill: #e6efec;
+}
+
+.vp-dial polygon[data-on] {
+  fill: #e8920b;
+}
+
+.vp-dial polygon[data-on="low"] {
+  fill: #ec5a3c;
+}
+
+.vp-left {
+  font: 400 36px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-left small {
+  color: var(--ink-3);
+  font: 500 13.5px/1.3 var(--font-body);
+}
+
+.vp-facts {
+  display: grid;
+  margin: 12px 0 0;
+}
+
+.vp-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.vp-facts div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-facts dt {
+  color: var(--ink-3);
+}
+
+.vp-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.vp-fuel-act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.vp-fuel-act .tp-input {
+  height: 44px;
+}
+
+.vp-fuel-act .tp-input input {
+  font-size: 17px;
+}
+
+.vp-danger {
+  background: var(--coral-bg);
+  box-shadow: inset 0 0 0 1px rgba(236, 90, 60, 0.3);
+  color: var(--coral-ink);
+}
+
+.vp-fuel-note {
+  margin-top: 14px;
+}
+
+/* the 256 keys */
+.vp-keys-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vp-keys-top b {
+  font: 400 38px/1 var(--font-display);
+}
+
+.vp-keys-top small {
+  color: var(--ink-3);
+}
+
+.vp-keygrid {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.vp-keygrid i,
+.vp-keylegend span::before {
+  border-radius: 3px;
+  background: #c9eee0;
+}
+
+.vp-keygrid i {
+  aspect-ratio: 1;
+}
+
+[data-k="used"] {
+  --k: #e3ebe8;
+}
+
+[data-k="next"] {
+  --k: var(--emerald);
+}
+
+[data-k="regular"] {
+  --k: #c9eee0;
+}
+
+[data-k="panic"] {
+  --k: #ffc9bb;
+}
+
+[data-k="rotate"] {
+  --k: #d6ccff;
+}
+
+.vp-keygrid i[data-k],
+.vp-keylegend span[data-k]::before {
+  background: var(--k);
+}
+
+.vp-keygrid i[data-k="next"] {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px var(--emerald);
+}
+
+.vp-keylegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.vp-keylegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vp-keylegend span::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+}
+
+/* master actions */
+.vp-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vp-act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+}
+
+.vp-act:disabled {
+  cursor: default;
+}
+
+.vp-act b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.vp-act small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.vp-act em {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f1edff;
+  color: #4a33b0;
+  font: 600 11px/1 var(--font-code);
+  font-style: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vp-act[data-danger] {
+  border-color: rgba(236, 90, 60, 0.35);
+  background: #fff8f5;
+}
+
+.vp-act[data-danger] b {
+  color: var(--coral-ink);
+}
+
+.vp-act-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* security check: a triangle per line, up and emerald when it holds */
+.vp-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-checks li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.vp-checks li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-checks li::before {
+  content: "";
+  border-right: 6px solid transparent;
+  border-bottom: 10px solid var(--line-2);
+  border-left: 6px solid transparent;
+  translate: 0 -1px;
+}
+
+.vp-checks li[data-state="ok"]::before {
+  border-bottom-color: #06b98a;
+}
+
+.vp-checks li[data-state="warn"]::before {
+  border-bottom-color: #f0a10f;
+}
+
+.vp-checks li[data-state="bad"]::before {
+  border-top: 10px solid #ec5a3c;
+  border-bottom: 0;
+}
+
+.vp-checks b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vp-checks small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.vp-checks em {
+  color: var(--ink-3);
+  font: 500 12px/1 var(--font-code);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* activity */
+.vp-feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-feed li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.vp-feed li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-feed-ico {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--emerald-ink);
+  font: 600 11.5px/1 var(--font-code);
+}
+
+.vp-feed-ico[data-kind="fuel"] {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.vp-feed-ico[data-kind="key"] {
+  background: #f1edff;
+  color: #4a33b0;
+}
+
+.vp-feed-ico[data-kind="freeze"] {
+  background: var(--coral-bg);
+  color: var(--coral-ink);
+}
+
+.vp-feed b {
+  font-weight: 600;
+}
+
+.vp-feed small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.vp-feed em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.vp-feed a {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- narrower screens */
+
+@media (max-width: 1399px) {
+  .vp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vp-dash {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "master master"
+      "fuel keys"
+      "actions actions"
+      "security scan"
+      "activity activity";
+  }
+}
+
+@media (max-width: 899px) {
+  .vp-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vp-grid,
+  .vp-lane-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vp-dash {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "master"
+      "fuel"
+      "keys"
+      "actions"
+      "security"
+      "activity"
+      "scan";
+  }
+
+  .vp-keygrid {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .vp-steps,
+  .vp-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vp-fuel-in {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .vp-dial {
+    max-width: 200px;
+  }
+
+  .vp-fuel-act {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .vp-fuel-act .tp-input {
+    grid-column: 1 / -1;
+  }
+
+  .vp-feed li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .vp-feed a {
+    grid-column: 2;
+  }
+}
+
+/* "open it by address" sits under the button across the whole card, so it never widens the icon column */
+.vp-hero-cta .vp-by-link,
+.vp-hero-cta .vp-by {
+  grid-column: 1 / -1;
+  justify-self: start;
+}

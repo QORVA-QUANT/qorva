@@ -1,0 +1,13 @@
+{
+  "name": "qorva",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "test:sdk": "npm --workspace @qorva/pqc-sdk test",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "dev": "npm --workspace @qorva/web run dev"
+  }
+}

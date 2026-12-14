@@ -1,0 +1,188 @@
+/* The app: its own bar (tabs, network, wallet) above every app page. */
+
+.shell-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+
+/* The frosted ground sits on its own layer: a filter on the bar itself would trap the phone tab bar. */
+.shell-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(245, 251, 248, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.shell-head[data-scrolled] {
+  border-bottom-color: var(--line);
+}
+
+.shell-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  width: min(var(--panel-w), 100% - var(--gutter) * 2);
+  height: 72px;
+  margin-inline: auto;
+}
+
+.shell-bar .brand {
+  justify-self: start;
+  padding-left: 0;
+}
+
+.shell-bar .header-right {
+  justify-self: end;
+}
+
+/* Small laptops: the tabs, the chip and the wallet button only fit without the block number. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .shell-bar .header-right .chain-block {
+    display: none;
+  }
+}
+
+/* The five areas, as one segmented control. */
+.shell-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 65, 55, 0.07);
+}
+
+.shell-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.shell-tab svg {
+  display: none;
+}
+
+.shell-tab[aria-current="page"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgba(6, 36, 30, 0.08),
+    0 4px 12px -6px rgba(6, 36, 30, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell-tab:not([aria-current="page"]):hover {
+    color: var(--ink);
+  }
+}
+
+.shell-main {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 73px);
+}
+
+/* the page's own content takes the room; the footer rests at the bottom of short pages */
+.shell-main > :not(.app-foot) {
+  flex: 1 0 auto;
+}
+
+.app-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  width: min(1880px, 100% - clamp(16px, 2.6vw, 48px) * 2);
+  margin: 0 auto;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.app-foot .fine {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.app-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.app-foot nav a {
+  color: var(--ink-2);
+  font-size: 14px;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-foot nav a:hover {
+    color: var(--emerald-ink);
+  }
+}
+
+/* Phone and small tablet: the tabs become a bar at the bottom, icon over label. */
+@media (max-width: 899px) {
+  .shell-bar {
+    grid-template-columns: auto 1fr;
+    height: 64px;
+  }
+
+  .shell-tabs {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 50;
+    justify-content: space-between;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: var(--shadow-float);
+  }
+
+  .shell-tab {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 56px;
+    padding: 0 4px;
+    border-radius: 18px;
+    font-size: 12px;
+  }
+
+  .shell-tab svg {
+    display: block;
+  }
+
+  .shell-tab[aria-current="page"] {
+    background: var(--surface-2);
+    box-shadow: none;
+  }
+
+  .shell-main {
+    min-height: calc(100svh - 65px);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}

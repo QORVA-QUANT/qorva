@@ -1,0 +1,394 @@
+/* Phone mockup, drawn in CSS. Everything inside is sized in em, and 1em follows the phone's width,
+   so the whole device scales as one picture. */
+
+.phone {
+  container-type: inline-size;
+  aspect-ratio: 1 / 2.05;
+}
+
+.phone-frame {
+  position: relative;
+  height: 100%;
+  padding: 0.9em;
+  border-radius: 4.7em;
+  background: linear-gradient(145deg, #1d2f2a 0%, #07110e 38%, #0c1b17 100%);
+  box-shadow:
+    inset 0 0 0 0.14em #33473f,
+    inset 0 0 0 0.3em #050b09,
+    0 1.6em 2.6em -1em rgba(4, 30, 24, 0.5),
+    0 4.5em 6em -2.6em rgba(4, 30, 24, 0.62);
+  font-size: 3.4cqw;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* side buttons */
+.phone-frame::before,
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  width: 0.34em;
+  border-radius: 0.2em;
+  background: #14211d;
+}
+
+.phone-frame::before {
+  left: -0.26em;
+  top: 13em;
+  height: 3.2em;
+  box-shadow: 0 4.6em 0 #14211d;
+}
+
+.phone-frame::after {
+  right: -0.26em;
+  top: 15.5em;
+  height: 5.6em;
+}
+
+.phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 1.5em;
+  border-radius: 3.85em;
+  background: linear-gradient(180deg, #ecf9f3 0%, #f7fcfa 34%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.phone-island {
+  position: absolute;
+  top: 1em;
+  left: 50%;
+  width: 8.2em;
+  height: 2.3em;
+  margin-left: -4.1em;
+  border-radius: 2em;
+  background: #050b09;
+}
+
+.phone svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.app-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.4em;
+  padding: 0.5em 0.9em 0;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.app-sys {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.sys-bars {
+  width: 1.2em;
+  height: 0.85em;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 0.22em 35% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0.33em 100% / 0.22em 55% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0.66em 100% / 0.22em 78% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0.99em 100% / 0.22em 100% no-repeat;
+}
+
+.sys-batt {
+  width: 1.75em;
+  height: 0.85em;
+  border-radius: 0.28em;
+  box-shadow: inset 0 0 0 0.1em rgba(6, 36, 30, 0.5);
+  background: linear-gradient(var(--ink), var(--ink)) 0.18em 50% / 1.1em 0.5em no-repeat;
+}
+
+.app-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 0.5em;
+}
+
+.app-logo {
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  border-radius: 0.85em;
+  background: var(--deep);
+  color: #e9fbf5;
+}
+
+.app-logo svg {
+  width: 1.55em;
+  height: 1.55em;
+}
+
+.app-name {
+  flex: 1;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.phone .example {
+  height: 1.9em;
+  padding: 0 0.7em;
+  border-radius: 0.55em;
+  font-size: 0.82em;
+}
+
+.app-bal {
+  margin-top: 1.7em;
+}
+
+.app-label {
+  color: var(--ink-3);
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+.app-num {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  margin-top: 0.14em;
+  font: 400 4.05em/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hype {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+.hype img {
+  width: 60%;
+  height: auto;
+}
+
+.app-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.5em;
+  color: var(--emerald-ink);
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.app-sub svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.phone .app-chart {
+  width: calc(100% + 3em);
+  height: 5.6em;
+  margin: 0.9em -1.5em 0;
+}
+
+.app-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.1em;
+}
+
+.app-act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 0.98em;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.app-act b {
+  display: grid;
+  place-items: center;
+  width: 4.1em;
+  height: 4.1em;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 0.1em var(--line),
+    0 0.5em 1em -0.5em rgba(6, 36, 30, 0.3);
+}
+
+.app-act[data-tone="bright"] b {
+  background: linear-gradient(160deg, #3be8b9, #06c492);
+  color: var(--deep);
+  box-shadow: 0 0.7em 1.2em -0.6em rgba(6, 180, 135, 0.9);
+}
+
+.app-act[data-tone="dark"] b {
+  background: var(--deep);
+  color: #fff;
+  box-shadow: 0 0.7em 1.2em -0.6em rgba(6, 36, 30, 0.7);
+}
+
+.app-act svg {
+  width: 1.55em;
+  height: 1.55em;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+
+.app-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 1.08em;
+  font-weight: 600;
+}
+
+.app-card-title svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.app-fuel {
+  margin-top: 1.5em;
+  padding: 1.25em 1.3em 1.35em;
+  border-radius: 1.9em;
+  background: radial-gradient(130% 140% at 0% 0%, #12594a 0%, #0a3a31 46%, #072a23 100%);
+  color: #fff;
+}
+
+.app-chip {
+  padding: 0.38em 0.7em;
+  border-radius: 99em;
+  background: rgba(255, 255, 255, 0.12);
+  color: #c9f7e6;
+  font: 500 0.8em/1 var(--font-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-fuel-num {
+  margin-top: 0.42em;
+  font: 400 2.5em/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.app-fuel-num small {
+  font: 500 0.4em/1 var(--font-body);
+  letter-spacing: 0;
+  color: rgba(233, 251, 245, 0.72);
+}
+
+.app-bar {
+  display: block;
+  height: 0.62em;
+  margin-top: 0.85em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.app-bar i {
+  display: block;
+  width: 41.6%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06d6a0, #c9f7a4);
+}
+
+.app-keys {
+  margin-top: 0.85em;
+  padding: 1.1em 1.3em 1.2em;
+  border-radius: 1.9em;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 0.1em var(--line),
+    0 1em 1.6em -1.2em rgba(6, 36, 30, 0.35);
+}
+
+.app-keys-num {
+  font: 400 1.5em/1 var(--font-display);
+}
+
+.app-keys-num small {
+  color: var(--ink-3);
+  font: 500 0.62em/1 var(--font-body);
+}
+
+.app-strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 0.24em;
+  margin-top: 0.8em;
+}
+
+.app-strip i {
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: var(--mint);
+}
+
+.app-strip i[data-s="used"] {
+  background: var(--brunswick);
+}
+
+.app-strip i[data-s="next"] {
+  background: var(--emerald);
+  box-shadow: 0 0 0 0.14em rgba(6, 214, 160, 0.3);
+}
+
+.app-tabs {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  padding: 0.9em 1.4em 2em;
+  border-top: 0.08em solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-3);
+}
+
+.app-tabs::after {
+  content: "";
+  position: absolute;
+  bottom: 0.6em;
+  left: 50%;
+  width: 9em;
+  height: 0.38em;
+  margin-left: -4.5em;
+  border-radius: 1em;
+  background: var(--ink);
+}
+
+.app-tabs span {
+  display: grid;
+  place-items: center;
+  width: 3.6em;
+  height: 2.5em;
+  border-radius: 1.2em;
+}
+
+.app-tabs span[data-on] {
+  background: var(--polar);
+  color: var(--emerald-ink);
+}
+
+.app-tabs svg {
+  width: 1.5em;
+  height: 1.5em;
+}

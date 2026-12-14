@@ -1,0 +1,719 @@
+/* Swap (/swap): the market's banner, then the swap, the route and the checks side by side. White cards
+   on the page and emerald for the actions; colour beyond that comes from the token tags and the route. */
+
+.sw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr) minmax(0, 400px);
+  grid-template-areas: "panel route side";
+  align-items: start;
+  gap: 14px;
+}
+
+.sw-panel {
+  grid-area: panel;
+}
+
+.sw-route {
+  grid-area: route;
+}
+
+.sw-side {
+  display: grid;
+  grid-area: side;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sw-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.sw-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sw-card-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sw-card-head small {
+  color: var(--ink-3);
+  font: 500 11px/1 var(--font-code);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- the swap */
+
+.sw-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.sw-src-note {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.sw-box {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: var(--surface-2);
+  transition: border-color 160ms ease;
+}
+
+.sw-box:focus-within {
+  border-color: rgba(6, 214, 160, 0.55);
+}
+
+.sw-box-out {
+  background: #f1faf6;
+}
+
+.sw-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.sw-bal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-box-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.sw-box-row input,
+.sw-box-row output {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 40px/1.15 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw-box-row output {
+  transition: opacity 200ms ease;
+}
+
+.sw-box-row output[data-wait] {
+  opacity: 0.45;
+}
+
+.sw-box-foot {
+  min-height: 18px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  box-shadow: 0 1px 2px rgba(6, 36, 30, 0.06);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.sw-token b {
+  font-weight: 600;
+}
+
+.sw-token span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.sw-token:active {
+  transform: scale(0.97);
+}
+
+.sw-flip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 42px;
+  height: 42px;
+  margin: -24px 0;
+  border: 4px solid #fff;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.sw-flip svg {
+  transform: rotate(90deg);
+}
+
+.sw-flip:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sw-token:hover {
+    border-color: rgba(6, 214, 160, 0.6);
+  }
+
+  .sw-flip:hover {
+    background: #e2f5ee;
+  }
+}
+
+/* what the token on the receiving side is */
+.sw-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+  font: 600 10.5px/1.4 var(--font-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sw-tag[data-group="stock"],
+.sp-row-tag[data-group="stock"] {
+  background: #eaf5fd;
+  color: #1a5f92;
+}
+
+.sw-tag[data-group="montra"],
+.sp-row-tag[data-group="montra"] {
+  background: #f1edff;
+  color: #4a33b0;
+}
+
+.sw-tag[data-group="other"],
+.sp-row-tag[data-group="other"] {
+  background: #fff0eb;
+  color: var(--coral-ink);
+}
+
+.sw-details {
+  display: grid;
+  margin: 0;
+  padding-top: 4px;
+}
+
+.sw-details div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  border-top: 1px dashed rgba(12, 65, 55, 0.12);
+  font-size: 13.5px;
+}
+
+.sw-details dt {
+  color: var(--ink-3);
+}
+
+.sw-details dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sw-details dd[data-warn] {
+  color: var(--coral-ink);
+}
+
+.sw-hint {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- the route */
+
+.rm {
+  display: flex;
+  align-items: center;
+  padding: 22px 2px 18px;
+}
+
+.rm-stop {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 5px;
+  width: 104px;
+  text-align: center;
+}
+
+.rm-stop b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rm-stop small {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-pool {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 70px;
+  margin-bottom: 34px;
+}
+
+/* the line between two stops: small triangles drifting towards the token you receive */
+.rm-pool i {
+  flex: 1;
+  height: 8px;
+  background: linear-gradient(90deg, transparent 0 2px, var(--emerald) 2px 8px, transparent 8px) 0 50% / 12px 2px
+    repeat-x;
+  animation: rm-flow 1.6s linear infinite;
+}
+
+.rm-pool span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+  font: 500 11.5px/1 var(--font-code);
+  white-space: nowrap;
+}
+
+@keyframes rm-flow {
+  to {
+    background-position: 12px 50%;
+  }
+}
+
+.sw-route[data-loading] .rm-pool span {
+  opacity: 0.55;
+}
+
+.rm-others {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.rm-others p {
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.rm-others li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px dashed rgba(12, 65, 55, 0.12);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-others li span {
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rm-others li small {
+  color: var(--coral-ink);
+  font: 500 11.5px/1 var(--font-code);
+}
+
+/* ---------------------------------------------------------------- the checks and allowances */
+
+.sw-checks li {
+  display: grid;
+  grid-template-columns: 12px 96px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.sw-checks li:first-child {
+  border-top: 0;
+}
+
+/* each check is marked with a triangle: up and emerald when it holds, down and coral when it does not */
+.sw-checks li::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-right: 6px solid transparent;
+  border-bottom: 10px solid var(--line-2);
+  border-left: 6px solid transparent;
+  translate: 0 -1px;
+}
+
+.sw-checks li[data-state="ok"]::before {
+  border-bottom-color: #06b98a;
+}
+
+.sw-checks li[data-state="warn"]::before {
+  border-bottom-color: #f0a10f;
+}
+
+.sw-checks li[data-state="bad"]::before {
+  border-top: 10px solid #ec5a3c;
+  border-bottom: 0;
+}
+
+.sw-checks b {
+  font-weight: 600;
+}
+
+.sw-checks span {
+  color: var(--ink-2);
+}
+
+.sw-muted {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.sw-allow li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.sw-allow li span {
+  display: grid;
+}
+
+.sw-allow li small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------- the token picker */
+
+.sp-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(6, 36, 30, 0.34);
+  animation: sp-fade 160ms ease;
+}
+
+.sp {
+  display: flex;
+  flex-direction: column;
+  width: min(580px, 100%);
+  max-height: min(740px, 100svh - 32px);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: sp-in 220ms var(--ease-out);
+}
+
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sp-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 10px 22px;
+}
+
+.sp-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sp-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin: 0 18px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-3);
+}
+
+.sp-search:focus-within {
+  border-color: rgba(6, 214, 160, 0.6);
+}
+
+.sp-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.sp-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 12px 18px 4px;
+}
+
+.sp-tabs button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sp-tabs button[aria-selected="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.sp-list {
+  overflow-y: auto;
+  padding: 4px 10px 18px;
+  overscroll-behavior: contain;
+}
+
+.sp-list h3 {
+  display: flex;
+  gap: 8px;
+  padding: 14px 12px 6px;
+  color: var(--ink-3);
+  font: 600 11px/1 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sp-list h3 span {
+  font-weight: 500;
+}
+
+.sp-note {
+  padding: 0 12px 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.sp-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-row:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-row:not(:disabled):hover {
+    background: var(--surface-2);
+  }
+}
+
+.sp-row-id {
+  display: grid;
+  min-width: 0;
+}
+
+.sp-row-id b,
+.sp-row-id small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-row-id b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sp-row-id small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.sp-row-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e9fbf4;
+  color: var(--emerald-ink);
+  font: 600 10px/1.4 var(--font-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sp-row code {
+  color: var(--ink-3);
+  font: 500 11.5px/1 var(--font-code);
+}
+
+.sp-warn {
+  margin: 10px 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff4ef;
+  color: var(--coral-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sp-empty {
+  padding: 10px 12px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-pool i,
+  .sp-veil,
+  .sp {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- smaller screens */
+
+/* three columns only where the route has room for two pools; below that the route and checks share one */
+@media (max-width: 1599px) {
+  .sw-grid {
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+    grid-template-areas:
+      "panel route"
+      "panel side";
+  }
+}
+
+@media (max-width: 899px) {
+  .sw-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "panel"
+      "route"
+      "side";
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-row code {
+    display: none;
+  }
+
+  .rm {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rm-stop {
+    width: 68px;
+  }
+
+  .rm-pool {
+    min-width: 52px;
+  }
+
+  .sw-box-row input,
+  .sw-box-row output {
+    font-size: 32px;
+  }
+}

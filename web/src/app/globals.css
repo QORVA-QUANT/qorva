@@ -1,0 +1,745 @@
+/* QORVA — light, calm, emerald. Tokens and shared pieces; each section has its own file in ./styles. */
+
+:root {
+  --paper: #f5fbf8;
+  --surface: #ffffff;
+  --surface-2: #eef7f3;
+  --ink: #06241e;
+  --ink-2: #3f6259;
+  --ink-3: #587a71;
+  --line: rgba(12, 65, 55, 0.12);
+  --line-2: rgba(12, 65, 55, 0.2);
+
+  --brunswick: #0c4137;
+  --deep: #072a23;
+  --emerald: #06d6a0;
+  --emerald-ink: #067a5e;
+  --mint: #bff3e2;
+  --polar: #e6fbf6;
+  --lime: #e4f9b4;
+  --coral: #ff6b4a;
+  --coral-ink: #b3341a;
+  --coral-bg: #ffece6;
+  --amber: #7c5200;
+  --amber-bg: #fdf3dc;
+  /* kept for the scanner result styles */
+  --danger: var(--coral-ink);
+  --danger-bg: var(--coral-bg);
+  --page: var(--paper);
+
+  --font-body: "General Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  --font-code: var(--font-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --gutter: clamp(20px, 4vw, 64px);
+  --frame: clamp(8px, 1vw, 14px); /* gap between the page edge and a colour panel */
+  --wrap: 1240px;
+  --header-h: 68px;
+  --panel-r: clamp(24px, 2.4vw, 32px);
+  /* colour panels sit inside the page width (about 1232 px), never edge to edge */
+  --panel-w: 1232px;
+  --panel-gap: clamp(10px, calc(4.4vw - 6px), 64px);
+  --shadow-card:
+    0 1px 1px rgba(6, 36, 30, 0.04), 0 8px 18px -8px rgba(6, 36, 30, 0.12), 0 28px 56px -24px rgba(6, 36, 30, 0.22);
+  --shadow-float:
+    0 1px 1px rgba(6, 36, 30, 0.05), 0 10px 22px -10px rgba(6, 36, 30, 0.22), 0 36px 60px -28px rgba(6, 36, 30, 0.38);
+  /* fine paper grain, laid over the colour panels */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* phones paint a blue box over anything tapped; every control here has its own pressed state */
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  /* Anchor links (#vault) stop clear of the fixed nav. Lenis reads this too. */
+  scroll-padding-top: var(--header-h);
+  /* Gloock has one weight and no slanted cut: never let the browser fake either. */
+  font-synthesis: none;
+  overflow-x: clip;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+em,
+i,
+address {
+  font-style: normal;
+}
+
+code {
+  font-family: var(--font-code);
+  font-size: 0.92em;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--emerald);
+  color: var(--deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brunswick);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- type */
+
+.display {
+  font: 400 clamp(46px, 6.1vw, 96px) / 0.98 var(--font-display);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.h2 {
+  font-size: clamp(38px, 4.9vw, 76px);
+  line-height: 1;
+}
+
+.lede {
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.on-dark .lede {
+  color: rgba(233, 251, 245, 0.78);
+}
+
+/* Small section label: an icon and one or two words. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 13px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--emerald-ink);
+  font: 500 12px/1 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.on-dark .pill {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #d8fbee;
+}
+
+.example {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--lime);
+  color: #33470a;
+  font: 500 11px/1 var(--font-code);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fine {
+  color: var(--ink-3);
+  font: 400 12.5px/1.45 var(--font-code);
+  letter-spacing: 0.01em;
+}
+
+.on-dark .fine {
+  color: rgba(233, 251, 245, 0.6);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn svg {
+  transition: transform 220ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-bright {
+  background: var(--emerald);
+  color: var(--deep);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn-sm {
+  height: 42px;
+  padding: 0 16px 0 18px;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--brunswick);
+  }
+
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-bright:hover {
+    background: #2ee6b4;
+  }
+
+  .btn-light:hover {
+    background: #fff;
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      0 6px 16px -8px rgba(6, 36, 30, 0.3);
+  }
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- colour panels */
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  width: min(var(--panel-w), 100% - var(--panel-gap) * 2);
+  margin-inline: auto;
+  border-radius: var(--panel-r);
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.panel .wrap {
+  width: min(var(--wrap), 100% - clamp(40px, 8vw, 112px));
+}
+
+/* Headlines inside a panel are a step smaller than the page headlines. */
+.panel .h2 {
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1.02;
+}
+
+.panel .lede {
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+
+/* ---------------------------------------------------------------- entrances */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.rise {
+  animation: rise 800ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 75ms + 120ms);
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 800ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- nav (apart from the hero stage) */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding-top: 8px;
+  pointer-events: none;
+}
+
+.header-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(var(--wrap), 100% - var(--gutter) * 2);
+  max-width: var(--wrap);
+  height: 54px;
+  margin-inline: auto;
+  padding: 0 6px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition:
+    max-width 520ms var(--ease-in-out),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* full-width pages (docs, legal) line the bar up with their own width until it floats */
+.site-header[data-wide] .header-pill,
+.site-header[data-wide] .site-menu {
+  width: min(1880px, 100% - clamp(16px, 2.6vw, 48px) * 2);
+  max-width: 1880px;
+}
+
+.site-header[data-compact] .header-pill {
+  max-width: 860px;
+  border-color: rgba(12, 65, 55, 0.1);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 1px 1px rgba(6, 36, 30, 0.04),
+    0 12px 30px -14px rgba(6, 36, 30, 0.28);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  color: var(--ink);
+}
+
+.brand-word {
+  font: 600 18px/1 var(--font-body);
+  letter-spacing: 0.04em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 38px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover {
+    background: rgba(12, 65, 55, 0.07);
+    color: var(--ink);
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chain {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(12, 65, 55, 0.06);
+  color: var(--ink-2);
+  font: 500 12px/1 var(--font-code);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.chain .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb5ae;
+}
+
+.chain[data-state="live"] .dot {
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.22);
+}
+
+.chain[data-state="down"] .dot {
+  background: var(--coral);
+}
+
+.nav-item[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- wallet button */
+
+.wallet {
+  position: relative;
+}
+
+.wallet-on {
+  gap: 8px;
+  padding: 0 16px 0 14px;
+}
+
+.wallet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.22);
+}
+
+.wallet-addr {
+  font: 500 13.5px/1 var(--font-code);
+}
+
+.wallet-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-float);
+  transform-origin: top right;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+.wallet-pop button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wallet-pop button:hover {
+    background: var(--surface-2);
+  }
+}
+
+.wallet-note {
+  width: 230px;
+  padding: 12px 14px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* The app bar: the block number only fits on wide screens. */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .chain-block {
+    display: none;
+  }
+}
+
+/* the menu button and its panel: only where the links do not fit in the bar */
+.menu-btn {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 65, 55, 0.07);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.menu-btn span {
+  display: block;
+  width: 16px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 200ms var(--ease-out);
+}
+
+.menu-btn:active {
+  transform: scale(0.94);
+}
+
+/* the two lines cross into an X while the menu is open */
+.menu-btn[aria-expanded="true"] span:first-child {
+  transform: translateY(3.3px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.3px) rotate(-45deg);
+}
+
+.site-menu {
+  display: grid;
+  width: min(var(--wrap), 100% - var(--gutter) * 2);
+  margin: 8px auto 0;
+  padding: 8px;
+  border: 1px solid rgba(12, 65, 55, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px -18px rgba(6, 36, 30, 0.35);
+  pointer-events: auto;
+  transform-origin: top center;
+  animation: menu-in 180ms var(--ease-out);
+}
+
+.site-menu a {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.site-menu a:active {
+  background: var(--surface-2);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+
+  /* with the menu open the bar keeps its solid pill, even at the top of the page */
+  .site-header[data-menu] .header-pill {
+    border-color: rgba(12, 65, 55, 0.1);
+    background: #fff;
+  }
+}
+
+@media (max-width: 599px) {
+  .site-menu {
+    width: calc(100% - 20px);
+  }
+}
+
+@media (max-width: 599px) {
+  .chain {
+    display: none;
+  }
+
+  .header-pill {
+    width: calc(100% - 20px);
+  }
+}
+
+/* ---------------------------------------------------------------- section head (centred) */
+
+.sec-head {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 22px);
+  text-align: center;
+}
+
+.sec-head .lede {
+  max-width: 44ch;
+}
+
+.pill svg {
+  width: 16px;
+  height: 16px;
+}

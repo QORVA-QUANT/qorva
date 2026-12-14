@@ -1,0 +1,9 @@
+{
+  "chainId": 99901,
+  "creationFee": 150000000000000000,
+  "factory": "0xdcb4d8B4F41bb132C4e3951F86427353667f6d2f",
+  "implementation": "0x4CBaf1AF19513fE746883E8bA356Cc02D91E5D44",
+  "maxCreationFee": 150000000000000000,
+  "owner": "0xa1C3FEB8709e2aFAc8f6F92d8De85be4A17Dade3",
+  "treasury": "0xa1C3FEB8709e2aFAc8f6F92d8De85be4A17Dade3"
+}

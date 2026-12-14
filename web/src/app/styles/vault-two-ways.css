@@ -1,0 +1,497 @@
+/* The home page's vault section: the vault in the middle, its two ways out as lanes (direction A,
+   approved 2026-12-14).
+   The cards reuse vault.css (.v-head, .v-chip, .v-big, .v-bar, .v-keys); this file adds the layout. */
+
+/* a calmer panel: one emerald, light from the top, no corner prints */
+.vault.va {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(74, 236, 192, 0.38) 0%, rgba(74, 236, 192, 0) 65%),
+    linear-gradient(170deg, #0d9676 0%, #0a7a62 50%, #08604e 100%);
+}
+
+.vault.va::before {
+  display: none;
+}
+
+.va-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 230px 100px minmax(0, 1fr);
+  align-items: stretch;
+  margin: clamp(32px, 4.5vh, 48px) auto 0;
+}
+
+/* ------------------------------------------------ the lanes */
+
+.va-lane {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.va-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  color: rgba(240, 253, 248, 0.86);
+  font: 600 12px/1 var(--font-code);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.va-lane[data-side="key"] .va-tag {
+  justify-self: end;
+}
+
+.va-tag span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.va-card {
+  min-width: 0;
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: space-between;
+  gap: 14px;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 30px 60px -30px rgba(3, 30, 24, 0.55);
+}
+
+.va-log {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.va-log li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.va-log b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.va-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--brunswick);
+}
+
+.va-log em {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font: 600 11.5px/1 var(--font-code);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.va-log em[data-ok] {
+  background: #d9f8ec;
+  color: var(--emerald-ink);
+}
+
+.va-log em[data-key] {
+  background: var(--deep);
+  color: var(--emerald);
+}
+
+.va-log li[data-bad] {
+  background: var(--coral-bg);
+  color: #6e2210;
+}
+
+.va-log li[data-bad] .va-ico {
+  color: var(--coral-ink);
+}
+
+.va-log li[data-bad] em {
+  background: #d9472a;
+  color: #fff;
+}
+
+.va-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+/* the title and its chip share a line while they fit, the chip drops below when the card is narrow */
+.va-card .v-head {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  white-space: normal;
+}
+
+.va-card .v-head b {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------ the vault in the middle */
+
+.va-core {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 26px 18px 22px;
+  border-radius: 28px;
+  background:
+    radial-gradient(110% 80% at 50% 0%, #1a7a63 0%, rgba(26, 122, 99, 0) 62%),
+    linear-gradient(170deg, #0c4137 0%, #072a23 100%);
+  align-self: center;
+  margin-top: 32px;
+  color: #fff;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 40px 80px -30px rgba(3, 30, 24, 0.7);
+  overflow: hidden;
+}
+
+.va-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.va-core-ring {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 214, 160, 0.22) 0%, rgba(6, 214, 160, 0) 68%);
+}
+
+.va-core-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: rgba(233, 251, 245, 0.72);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.va-core-num {
+  margin-top: 8px;
+  font: 400 44px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.va-core-sub {
+  margin-top: 6px;
+  color: #9af3d7;
+  font: 500 12px/1 var(--font-code);
+  letter-spacing: 0.1em;
+}
+
+.va-core-keys {
+  margin-top: 16px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(233, 251, 245, 0.8);
+  font-size: 12.5px;
+}
+
+.va-core-keys b {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------ the wires between them */
+
+.va-wire {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  align-self: center;
+  margin-top: 32px;
+}
+
+.va-wire-label {
+  color: rgba(240, 253, 248, 0.82);
+  font: 600 10.5px/1.25 var(--font-code);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.va-wire-line {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 0 50% / 100% 2px no-repeat;
+}
+
+/* the dots leave the vault: to the left for fuel, to the right for a key */
+.va-wire-line b {
+  position: absolute;
+  inset: 0;
+  animation: va-out-left 2.4s linear infinite;
+}
+
+.va-wire[data-side="key"] .va-wire-line b {
+  animation-name: va-out-right;
+  animation-duration: 3.6s;
+}
+
+.va-wire-line b:nth-child(2) {
+  animation-delay: -0.8s;
+}
+
+.va-wire-line b:nth-child(3) {
+  animation-delay: -1.6s;
+}
+
+.va-wire[data-side="key"] .va-wire-line b:nth-child(n + 2) {
+  display: none;
+}
+
+.va-wire-line b::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #ffd36b;
+}
+
+.va-wire[data-side="key"] .va-wire-line b::after {
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 4px;
+  background: var(--emerald);
+  box-shadow: 0 0 0 2px #072a23;
+}
+
+@keyframes va-out-left {
+  from {
+    transform: translateX(calc(100% - 7px));
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes va-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(calc(100% - 12px));
+    opacity: 1;
+  }
+  85%,
+  to {
+    transform: translateX(calc(100% - 12px));
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------ the entrance: the log rows arrive in order, once */
+
+.js .va-stage .va-log li {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.js .va-stage.is-in .va-log li {
+  animation: va-row 420ms var(--ease-out) var(--d, 0ms) forwards;
+}
+
+.js .va-stage.is-in .va-log li[data-bad] {
+  animation:
+    va-row 420ms var(--ease-out) var(--d, 0ms) forwards,
+    va-refuse 420ms var(--ease-out) calc(var(--d, 0ms) + 440ms);
+}
+
+@keyframes va-row {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes va-refuse {
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .va-stage .va-log li {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .va-wire-line b {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ------------------------------------------------ between laptop and wide: a slimmer middle */
+
+@media (max-width: 1399px) {
+  .va-stage {
+    grid-template-columns: minmax(0, 1fr) 70px 200px 70px minmax(0, 1fr);
+  }
+
+  .va-core-num {
+    font-size: 38px;
+  }
+}
+
+/* ------------------------------------------------ narrower screens: stacked, wires turn downward */
+
+@media (max-width: 1099px) {
+  .va-stage {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+
+  /* the same order as on a wide screen: your bot, the vault in the middle, you; both wires leave the vault */
+  .va-core,
+  .va-wire {
+    margin-top: 0;
+  }
+
+  .va-lane[data-side="key"] .va-tag {
+    justify-self: start;
+  }
+
+  .va-wire {
+    grid-template-columns: 14px auto;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 70px;
+  }
+
+  .va-wire-line {
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 50% 0 / 2px 100% no-repeat;
+  }
+
+  .va-wire-label {
+    order: 2;
+  }
+
+  /* fuel goes up to the bot, the key goes down to you */
+  .va-wire-line b {
+    animation-name: va-up;
+  }
+
+  .va-wire[data-side="key"] .va-wire-line b {
+    animation-name: va-down;
+  }
+
+  .va-wire-line b::after,
+  .va-wire[data-side="key"] .va-wire-line b::after {
+    top: 0;
+    left: 50%;
+    margin-top: 0;
+    margin-left: -3.5px;
+  }
+
+  .va-wire[data-side="key"] .va-wire-line b::after {
+    margin-left: -6px;
+  }
+}
+
+@keyframes va-up {
+  from {
+    transform: translateY(calc(100% - 12px));
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes va-down {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(100% - 12px));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .va-card .v-chip {
+    display: none;
+  }
+
+  .va-log li {
+    font-size: 13.5px;
+  }
+}
+

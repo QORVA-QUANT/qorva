@@ -1,0 +1,139 @@
+/* The live read-only scanner, set in a card on the vault page. */
+
+.scan-row {
+  display: flex;
+  gap: 8px;
+}
+
+.scan-row input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14.5px/1 var(--font-code);
+  transition: border-color 160ms ease;
+}
+
+.scan-row input::placeholder {
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.scan-row input:focus-visible {
+  outline: none;
+  border-color: var(--brunswick);
+}
+
+.scan-row .btn {
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.scan-help {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.scan-status {
+  margin-top: 18px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.scan-status[data-kind="error"] {
+  color: var(--danger);
+}
+
+.scan-result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.scan-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tag[data-tone="danger"] {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.tag[data-tone="unknown"] {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.score {
+  font: 500 22px/1 var(--font-body);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.score small {
+  margin-left: 4px;
+  color: var(--ink-2);
+  font: 400 13px/1 var(--font-body);
+  letter-spacing: 0;
+}
+
+.scan-note {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rows {
+  display: grid;
+  margin-top: 14px;
+}
+
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows dt {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@qorva/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Validated Elysium (chain 99901) config, known tokens and QORVA contract addresses",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}

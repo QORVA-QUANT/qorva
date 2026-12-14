@@ -1,0 +1,440 @@
+/* "Launched on QORVA" (/launch/launched), the Launch area's switch, and the QORVA badge a token launched
+   here carries. The cards build on Trade's (trade.css). */
+
+/* ---------------------------------------------------------------- the switch: create, or see what was launched */
+
+.ql-nav {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.ql-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.ql-nav a:active {
+  transform: scale(0.97);
+}
+
+.ql-nav a[aria-current] {
+  background: var(--deep);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ql-nav a:not([aria-current]):hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+
+.ql-nav-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(150deg, #13715d, #062720);
+  color: #e9fbf5;
+}
+
+/* ---------------------------------------------------------------- the badge */
+
+.qbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(150deg, #0f4d40, #062720);
+  box-shadow: inset 0 0 0 1px rgba(6, 214, 160, 0.35);
+  color: #e9fbf5;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qbadge b {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.qbadge-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  background: rgba(6, 214, 160, 0.16);
+  color: #e9fbf5;
+}
+
+.qbadge[data-long] {
+  height: 34px;
+  padding-right: 13px;
+  font-size: 13.5px;
+}
+
+.qbadge[data-long] .qbadge-mark {
+  width: 24px;
+  height: 24px;
+}
+
+/* on a token's page the badge sits under its name and opens the list */
+.ts-qorva {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  margin-top: 10px;
+  transition: transform 120ms var(--ease-out);
+}
+
+.ts-qorva:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------------- the banner */
+
+.ql-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 14px;
+  padding: clamp(26px, 3vw, 42px);
+  border-radius: 30px;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(6, 214, 160, 0.24), transparent 60%),
+    radial-gradient(40% 70% at 0% 100%, rgba(116, 87, 240, 0.2), transparent 70%),
+    linear-gradient(160deg, #0f4d40 0%, #0a382f 55%, #062720 100%);
+  color: #e9fbf5;
+  overflow: hidden;
+}
+
+/* a field of small emerald triangles, fading in towards the right */
+.ql-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 45%;
+  z-index: -1;
+  background: conic-gradient(from 150deg at 50% 50%, transparent 0 60deg, #06d6a0 60deg 120deg, transparent 120deg) 0
+    0 / 18px 15px;
+  opacity: 0.16;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 60%);
+  mask: linear-gradient(90deg, transparent, #000 60%);
+}
+
+.ql-hero-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: rgba(6, 214, 160, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(6, 214, 160, 0.35);
+  color: #e9fbf5;
+}
+
+.ql-title {
+  color: #fff;
+  font-size: clamp(42px, 4.4vw, 72px);
+  line-height: 1;
+}
+
+.ql-lede {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: rgba(233, 251, 245, 0.78);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.ql-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ql-stats li {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ql-stats b {
+  display: block;
+  color: #fff;
+  font: 400 30px/1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ql-stats span {
+  color: rgba(233, 251, 245, 0.7);
+  font-size: 13.5px;
+}
+
+.ql-hero-cta {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  text-align: right;
+}
+
+.ql-hero-cta small {
+  max-width: 26ch;
+  color: rgba(233, 251, 245, 0.7);
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- sort, search and the cards */
+
+.ql-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ql-sorts {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.ql-sorts button {
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.ql-sorts button[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(6, 36, 30, 0.1);
+}
+
+.ql-search {
+  width: min(420px, 100%);
+}
+
+.ql-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ql-card {
+  display: grid;
+  gap: 11px;
+  align-content: start;
+}
+
+.ql-card-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+/* the name and price reuse Trade's card parts, whose grid areas belong to Trade's card: here they flow in order */
+.ql-card-top .mk-id,
+.ql-card-top .mk-px {
+  grid-area: auto;
+}
+
+.ql-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ql-chips .mk-chip {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.ql-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ql-tiles > span {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.ql-tiles small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ql-tiles b {
+  display: block;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ql-card > .tsp {
+  width: 100%;
+  height: 32px;
+}
+
+.ql-by {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ql-by code {
+  color: var(--ink-2);
+  font: 500 12px/1 var(--font-code);
+}
+
+.ql .tr-src {
+  margin-top: 16px;
+}
+
+.ql-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* the first days: nothing launched yet */
+.ql-empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.ql-empty .ql-hero-mark {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #13715d, #062720);
+}
+
+.ql-empty b {
+  font-size: 16px;
+}
+
+.ql-empty p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+@media (max-width: 1599px) {
+  .ql-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  .ql-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ql-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .ql-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ql-hero-cta {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .ql-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .ql-nav a {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .ql-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ql-sorts {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ql-sorts button {
+    flex: none;
+  }
+
+  .ql-empty {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ql-empty .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

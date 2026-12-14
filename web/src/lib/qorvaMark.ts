@@ -1,0 +1,9 @@
+// The QORVA mark (2026-12-14): six cells of the hero's triangle lattice make the O, a seventh outside is
+// the Q's tail. Built by apps/qorva/brand/logo-2026-12/build.py; do not edit the paths by hand.
+// The small cut (wider gaps, bigger tail) is for 20 px and under.
+
+export const MARK_VIEWBOX = "28.2 8.3 227.4 227.4";
+export const MARK_HEX = "M138.72,132.81 L209.76,132.81 L174.24,194.33 Z M120.00,143.62 L155.52,205.14 L84.48,205.14 Z M101.28,132.81 L65.76,194.33 L30.24,132.81 Z M101.28,111.19 L30.24,111.19 L65.76,49.67 Z M120.00,100.38 L84.48,38.86 L155.52,38.86 Z M138.72,111.19 L174.24,49.67 L209.76,111.19 Z";
+export const MARK_TAIL = "M219.20,149.77 L248.00,199.65 L190.40,199.65 Z";
+export const MARK_HEX_SMALL = "M143.04,135.30 L208.32,135.30 L175.68,191.84 Z M120.00,148.60 L152.64,205.14 L87.36,205.14 Z M96.96,135.30 L64.32,191.84 L31.68,135.30 Z M96.96,108.70 L31.68,108.70 L64.32,52.16 Z M120.00,95.40 L87.36,38.86 L152.64,38.86 Z M143.04,108.70 L175.68,52.16 L208.32,108.70 Z";
+export const MARK_TAIL_SMALL = "M218.08,140.05 L253.60,201.57 L182.56,201.57 Z";
